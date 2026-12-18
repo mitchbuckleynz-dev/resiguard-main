@@ -6,6 +6,12 @@
       "runtimeExecutable": "powershell.exe",
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".devserver.ps1", "-Port", "5174"],
       "port": 5174
+    },
+    {
+      "name": "site-root",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".devserver.ps1", "-Root", ".", "-Port", "5175"],
+      "port": 5175
     }
   ]
 }

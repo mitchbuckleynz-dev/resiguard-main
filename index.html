@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="/js/tracking.js"></script>
     <title>Residential Fire Sprinklers for NZ Rural Homes | Resiguard</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />
@@ -953,6 +954,7 @@
                                 email:    document.getElementById('lead-email').value.trim(),
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
+                                attribution: window.rgTracking ? window.rgTracking.attribution() : {},
                             };
 
                             try {
@@ -968,6 +970,7 @@
                                     this.querySelectorAll('input').forEach(el => el.value = '');
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
+                                    if (window.rgTracking) window.rgTracking.lead();
                                 } else {
                                     throw new Error('Submission failed');
                                 }
