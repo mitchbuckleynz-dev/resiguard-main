@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="/js/tracking.js"></script>
     <title>Residential Fire Sprinklers for NZ Rural Homes | Resiguard</title>
     <meta name="description"
         content="Protect your rural NZ home with affordable, code-compliant fire sprinkler systems. We design, consent, and train your plumber. Free estimate available." />
@@ -919,6 +920,7 @@
                                 email:    document.getElementById('lead-email').value.trim(),
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
+                                attribution: window.rgTracking ? window.rgTracking.attribution() : {},
                             };
 
                             try {
@@ -934,6 +936,7 @@
                                     this.querySelectorAll('input').forEach(el => el.value = '');
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
+                                    if (window.rgTracking) window.rgTracking.lead();
                                 } else {
                                     throw new Error('Submission failed');
                                 }
