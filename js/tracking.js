@@ -12,8 +12,8 @@
 (function () {
   var CONFIG = {
     ga4: '',
-    googleAds: '',
-    googleAdsLeadLabel: '',
+    googleAds: 'AW-18643687351',
+    googleAdsLeadLabel: '_x3nCJ2D0M8dELevgLpF',
     metaPixel: '',
   };
 
