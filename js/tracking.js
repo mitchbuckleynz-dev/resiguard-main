@@ -14,7 +14,7 @@
     ga4: '',
     googleAds: 'AW-18643687351',
     googleAdsLeadLabel: '_x3nCJ2D0M8dELevgLpF',
-    metaPixel: '',
+    metaPixel: '1045487261181838',
   };
 
   // ------------------------------------------------------------ Tags ----
