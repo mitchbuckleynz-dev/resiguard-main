@@ -23,6 +23,13 @@ const CONFIRM_REPLY_TO = process.env.CONFIRM_REPLY_TO || 'mitch@resiguard.co.nz'
 // between the page loading and the form being sent.
 const MIN_FILL_MS = 3000;
 
+// Packages a visitor can pick from the pricing section ("Select ..." buttons).
+const PACKAGES = {
+  Essentials: 'Essentials ($1,500)',
+  Standard: 'Standard ($2,300)',
+  Premium: 'Premium (quote on request)',
+};
+
 const esc = (s) => String(s || '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -140,7 +147,7 @@ async function setLeadUtm(uid, apiKey, leadId, a) {
 
 // ---------------------------------------------------------- Odoo lead ----
 
-async function createOdooLead({ name, email, phone, location, contactMethod, callTime, message, attribution = {} }) {
+async function createOdooLead({ name, email, phone, location, contactMethod, callTime, message, pkg, attribution = {} }) {
   const apiKey = process.env.Odoo;
   if (!apiKey) throw new Error('Odoo env variable not set');
 
@@ -160,11 +167,11 @@ async function createOdooLead({ name, email, phone, location, contactMethod, cal
       <param><value><string>create</string></value></param>
       <param><value><array><data>
         <value><struct>
-          <member><name>name</name><value><string>${esc(name)} - Resiguard Enquiry</string></value></member>
+          <member><name>name</name><value><string>${esc(name)} - ${pkg ? `Resiguard ${esc(pkg.split(' (')[0])} package` : 'Resiguard Enquiry'}</string></value></member>
           <member><name>email_from</name><value><string>${esc(email)}</string></value></member>
           <member><name>phone</name><value><string>${esc(phone)}</string></value></member>
           <member><name>street</name><value><string>${esc(location)}</string></value></member>
-          <member><name>description</name><value><string>Source: Resiguard landing page&#10;Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Preferred contact: ${esc(contactMethod) || 'Not given'}&#10;Best time of day: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
+          <member><name>description</name><value><string>Source: Resiguard landing page&#10;${pkg ? `Package selected: ${esc(pkg)}&#10;` : ''}Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Preferred contact: ${esc(contactMethod) || 'Not given'}&#10;Best time of day: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
         </struct></value>
       </data></array></value></param>
       <param><value><struct></struct></value></param>`);
@@ -181,7 +188,7 @@ async function createOdooLead({ name, email, phone, location, contactMethod, cal
 
 // --------------------------------------------------------------- Email ----
 
-async function sendNotificationEmail({ name, email, phone, location, contactMethod, callTime, message, attribution = {} }, odooResult) {
+async function sendNotificationEmail({ name, email, phone, location, contactMethod, callTime, message, pkg, attribution = {} }, odooResult) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
@@ -195,8 +202,9 @@ async function sendNotificationEmail({ name, email, phone, location, contactMeth
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#111;max-width:560px">
-      <h2 style="margin:0 0 12px">New Resiguard enquiry</h2>
+      <h2 style="margin:0 0 12px">${pkg ? `New package enquiry: ${esc(pkg)}` : 'New Resiguard enquiry'}</h2>
       <table style="border-collapse:collapse">
+        ${pkg ? row('Package selected', pkg) : ''}
         ${row('Name', name)}
         ${row('Email', email)}
         ${row('Phone', phone)}
@@ -221,7 +229,7 @@ async function sendNotificationEmail({ name, email, phone, location, contactMeth
       from: NOTIFY_FROM,
       to: NOTIFY_TO.split(',').map((s) => s.trim()).filter(Boolean),
       reply_to: email,
-      subject: `Resiguard enquiry: ${name}${location ? ` (${location})` : ''}`,
+      subject: `${pkg ? `Resiguard ${pkg.split(' (')[0]} package` : 'Resiguard enquiry'}: ${name}${location ? ` (${location})` : ''}`,
       html,
     }),
   });
@@ -236,21 +244,24 @@ async function sendNotificationEmail({ name, email, phone, location, contactMeth
 
 // ------------------------------------------------- Customer confirmation ----
 
-async function sendCustomerConfirmation({ name, email, contactMethod, callTime, message }) {
+async function sendCustomerConfirmation({ name, email, contactMethod, callTime, message, pkg }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
   const firstName = String(name).trim().split(/\s+/)[0];
   // Follow the customer's stated preference; say nothing about method if none given.
   const when = callTime && callTime !== 'Any time' ? `, in the ${callTime.toLowerCase()} if we can` : '';
-  const contactLine = contactMethod === 'Phone'
+  let contactLine = contactMethod === 'Phone'
     ? `Thanks for your enquiry. We've received it and will give you a call within one business day${when}.`
     : contactMethod === 'Email'
       ? "Thanks for your enquiry. We've received it and will reply by email within one business day."
       : "Thanks for your enquiry. We've received it and will be in touch within one business day.";
+  const about = pkg ? `Thanks for choosing our ${pkg.split(' (')[0]} package.` : '';
+  if (about) contactLine = contactLine.replace('Thanks for your enquiry. ', '');
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">
       <p>Hi ${esc(firstName)},</p>
+      ${about ? `<p>${esc(about)}</p>` : ''}
       <p>${esc(contactLine)}</p>
       <p><strong>What happens next</strong></p>
       <ol style="padding-left:20px;margin:0 0 12px">
@@ -265,6 +276,7 @@ async function sendCustomerConfirmation({ name, email, contactMethod, callTime, 
 
   const text = [
     `Hi ${firstName},`, '',
+    ...(about ? [about, ''] : []),
     contactLine, '',
     'What happens next:',
     "1. We'll talk through your build, your water supply and which package suits.",
@@ -333,6 +345,7 @@ module.exports = async function handler(req, res) {
     contactMethod: ['Phone', 'Email'].includes(contactMethod) ? contactMethod : '',
     callTime: CALL_TIMES.includes(callTime) ? callTime : '',
     message: typeof message === 'string' ? message.trim().slice(0, 2000) : '',
+    pkg: Object.prototype.hasOwnProperty.call(PACKAGES, body.package) ? PACKAGES[body.package] : '',
     attribution: cleanAttribution(attribution),
   };
 
@@ -341,7 +354,7 @@ module.exports = async function handler(req, res) {
   try {
     const leadId = await createOdooLead(lead);
     odoo = { ok: true, leadId };
-    console.log(`Odoo lead created. id=${leadId} name=${name} email=${email}`);
+    console.log(`Odoo lead created. id=${leadId} name=${name} email=${email}${lead.pkg ? ` package=${lead.pkg}` : ''}`);
   } catch (err) {
     odoo.error = err.message;
     console.error('Odoo lead failed:', err.message);
