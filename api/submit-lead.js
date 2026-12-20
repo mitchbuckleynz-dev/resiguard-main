@@ -15,6 +15,14 @@ const ODOO_USER = 'mitch@sprinklerdesign.co.nz';
 const NOTIFY_TO   = process.env.NOTIFY_TO   || 'info@resiguard.co.nz';
 const NOTIFY_FROM = process.env.NOTIFY_FROM || 'Resiguard Website <noreply@resiguard.co.nz>';
 
+// Confirmation sent to the customer. Replies go to REPLY_TO, not to noreply.
+const CONFIRM_FROM = process.env.CONFIRM_FROM || 'Resiguard <noreply@resiguard.co.nz>';
+const CONFIRM_REPLY_TO = process.env.CONFIRM_REPLY_TO || 'info@resiguard.co.nz';
+
+// Spam checks: a hidden "website" field people never see, and a minimum time
+// between the page loading and the form being sent.
+const MIN_FILL_MS = 3000;
+
 const esc = (s) => String(s || '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -225,6 +233,58 @@ async function sendNotificationEmail({ name, email, phone, location, callTime, m
   return data.id;
 }
 
+// ------------------------------------------------- Customer confirmation ----
+
+async function sendCustomerConfirmation({ name, email, message }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
+
+  const firstName = String(name).trim().split(/\s+/)[0];
+  const html = `
+    <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">
+      <p>Hi ${esc(firstName)},</p>
+      <p>Thanks for your enquiry. We've received it and will be in touch within one business day, usually by phone.</p>
+      <p><strong>What happens next</strong></p>
+      <ol style="padding-left:20px;margin:0 0 12px">
+        <li>We'll talk through your build, your water supply and which package suits.</li>
+        <li>If you have plans, send them over by replying to this email and we'll give you a fixed price.</li>
+        <li>Once you go ahead, we design the system to NZS 4517 and prepare your consent documents.</li>
+      </ol>
+      ${message ? `<p style="margin:16px 0 4px;color:#555;font-size:13px">Your message:</p><p style="margin:0;white-space:pre-wrap;background:#f5f5f5;padding:10px 12px;border-radius:6px">${esc(message)}</p>` : ''}
+      <p style="margin-top:16px">Any questions in the meantime, just reply to this email.</p>
+      <p>Mitch Buckley<br>Resiguard<br><a href="https://www.resiguard.co.nz" style="color:#2b8db3">resiguard.co.nz</a></p>
+    </div>`;
+
+  const text = [
+    `Hi ${firstName},`, '',
+    "Thanks for your enquiry. We've received it and will be in touch within one business day, usually by phone.", '',
+    'What happens next:',
+    "1. We'll talk through your build, your water supply and which package suits.",
+    "2. If you have plans, send them over by replying to this email and we'll give you a fixed price.",
+    '3. Once you go ahead, we design the system to NZS 4517 and prepare your consent documents.', '',
+    'Any questions in the meantime, just reply to this email.', '',
+    'Mitch Buckley', 'Resiguard', 'https://www.resiguard.co.nz',
+  ].join('\n');
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: CONFIRM_FROM,
+      to: [email],
+      reply_to: CONFIRM_REPLY_TO,
+      subject: 'We got your enquiry - Resiguard',
+      html,
+      text,
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Resend ${res.status}: ${detail.slice(0, 300)}`);
+  }
+  return (await res.json()).id;
+}
+
 // ------------------------------------------------------------- Handler ----
 
 module.exports = async function handler(req, res) {
@@ -235,8 +295,26 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { name, email, location, phone, callTime, message, attribution } = req.body || {};
-  if (!name || !email || !phone) {
+  const body = req.body || {};
+  const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const name = str(body.name, 100);
+  const email = str(body.email, 200);
+  const phone = str(body.phone, 40);
+  const location = str(body.location, 120);
+  const { callTime, message, attribution } = body;
+
+  // Spam: honeypot filled in, or sent faster than a person could fill the form.
+  // Answer as if it worked so bots don't learn, but save nothing. Logged in full
+  // so a real enquiry wrongly caught here can still be recovered from the logs.
+  const elapsed = Number(body.elapsedMs);
+  const honeypot = typeof body.website === 'string' && body.website.trim() !== '';
+  const tooFast = body.elapsedMs !== undefined && (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS);
+  if (honeypot || tooFast) {
+    console.warn(`SPAM DROPPED (${honeypot ? 'honeypot' : `too fast: ${body.elapsedMs}ms`}) name=${name} email=${email} phone=${phone} location=${location}`);
+    return res.status(200).json({ success: true });
+  }
+
+  if (!name || !email || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'Name, email and phone are required' });
   }
   const CALL_TIMES = ['Morning', 'Afternoon', 'Evening', 'Any time'];
@@ -269,6 +347,18 @@ module.exports = async function handler(req, res) {
     console.error('Notification email failed:', err.message);
   }
 
+  // 3. Confirmation to the customer - only once the enquiry is safely captured
+  let confirm = { ok: false };
+  if (odoo.ok || mail.ok) {
+    try {
+      const id = await sendCustomerConfirmation(lead);
+      confirm = { ok: true };
+      console.log(`Customer confirmation sent. id=${id}`);
+    } catch (err) {
+      console.error('Customer confirmation failed:', err.message);
+    }
+  }
+
   if (!odoo.ok && !mail.ok) {
     // Nothing captured the enquiry. Tell the visitor so they use the fallback email.
     console.error(`ENQUIRY LOST - name=${name} email=${email} phone=${phone} location=${location}`);
@@ -279,6 +369,7 @@ module.exports = async function handler(req, res) {
     success: true,
     crm: odoo.ok,
     email: mail.ok,
+    confirmation: confirm.ok,
     ...(odoo.ok ? { leadId: odoo.leadId } : {}),
   });
 };
