@@ -124,15 +124,45 @@
                         Contact Us
                     </a>
                 </nav>
-                <div class="md:hidden">
-                    <span class="material-symbols-outlined text-slate-900 dark:text-slate-100">menu</span>
-                </div>
+                <button id="mobile-menu-btn" type="button" class="md:hidden -mr-2 p-2 rounded-lg hover:bg-primary/10"
+                    aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+                    <span class="material-symbols-outlined text-slate-900 dark:text-slate-100 block">menu</span>
+                </button>
             </div>
         </div>
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-primary/10 bg-background-light dark:bg-background-dark">
+            <div class="px-4 py-3 flex flex-col text-base font-medium">
+                <a class="py-3 border-b border-primary/10 hover:text-primary" href="#water-tanks">Water Tanks</a>
+                <a class="py-3 border-b border-primary/10 hover:text-primary" href="#how-it-works">How It Works</a>
+                <a class="py-3 border-b border-primary/10 hover:text-primary" href="#pricing">Packages</a>
+                <a class="py-3 border-b border-primary/10 hover:text-primary" href="#installer-training">Installers</a>
+                <a class="py-3 border-b border-primary/10 hover:text-primary" href="#faq">FAQ</a>
+                <a href="#contact"
+                    class="mt-4 mb-2 bg-primary text-white px-5 py-3 rounded-lg text-center font-display font-bold hover:brightness-110">
+                    Contact Us
+                </a>
+            </div>
+        </nav>
+        <script>
+            (function () {
+                var btn = document.getElementById('mobile-menu-btn');
+                var menu = document.getElementById('mobile-menu');
+                var icon = btn.querySelector('span');
+                function setOpen(open) {
+                    menu.classList.toggle('hidden', !open);
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                    icon.textContent = open ? 'close' : 'menu';
+                }
+                btn.addEventListener('click', function () { setOpen(menu.classList.contains('hidden')); });
+                menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+            })();
+        </script>
     </header>
     <main>
         <!-- 1. HERO SECTION -->
-        <section class="relative w-full h-[85vh] flex items-center overflow-hidden">
+        <section class="relative w-full min-h-[85vh] flex items-center overflow-hidden py-16 md:py-20">
             <div class="absolute inset-0 z-0">
                 <div
                     class="absolute inset-0 bg-gradient-to-r from-background-dark/95 via-background-dark/70 to-transparent z-10">
