@@ -110,5 +110,13 @@
       }
       if (window.fbq) window.fbq('track', 'Lead');
     },
+
+    // Call after a guide download request is saved. Deliberately NOT a "Lead":
+    // Meta ad sets promoting the guide optimise for CompleteRegistration instead,
+    // and Google Ads conversions stay counting real enquiries only.
+    guideDownload: function () {
+      if (window.gtag && CONFIG.ga4) window.gtag('event', 'sign_up', { method: 'firefighting_water_guide' });
+      if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: 'Firefighting water guide' });
+    },
   };
 })();

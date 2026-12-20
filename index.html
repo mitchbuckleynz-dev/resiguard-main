@@ -439,6 +439,7 @@
                                     form.querySelectorAll('input').forEach(function (el) { el.value = ''; });
                                     btn.classList.add('hidden');
                                     ok.classList.remove('hidden');
+                                    if (window.rgTracking && window.rgTracking.guideDownload) window.rgTracking.guideDownload();
                                 } catch (x) {
                                     err.classList.remove('hidden');
                                     btn.disabled = false; btn.textContent = 'Send me the guide';
