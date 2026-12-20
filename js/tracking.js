@@ -17,6 +17,11 @@
     metaPixel: '1045487261181838',
   };
 
+  // Local copies of the site (testing) must not send events to the ad platforms.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    CONFIG.ga4 = CONFIG.googleAds = CONFIG.metaPixel = '';
+  }
+
   // ------------------------------------------------------------ Tags ----
 
   if (CONFIG.ga4 || CONFIG.googleAds) {
