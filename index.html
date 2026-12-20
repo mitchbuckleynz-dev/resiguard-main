@@ -959,9 +959,15 @@
                             pattern="[0-9+\(\)\- ]{7,}" title="Please enter a phone number we can call you on"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
-                        <select id="lead-call-time" aria-label="Best time to call"
+                        <select id="lead-contact-method" aria-label="Preferred contact method" required
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 text-slate-500">
-                            <option value="">Best time to call (optional)</option>
+                            <option value="" disabled selected>Preferred contact method</option>
+                            <option>Phone</option>
+                            <option>Email</option>
+                        </select>
+                        <select id="lead-call-time" aria-label="Best time of day"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 text-slate-500">
+                            <option value="">Best time of day (optional)</option>
                             <option>Morning</option>
                             <option>Afternoon</option>
                             <option>Evening</option>
@@ -1003,6 +1009,7 @@
                                 email:    document.getElementById('lead-email').value.trim(),
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
+                                contactMethod: document.getElementById('lead-contact-method').value,
                                 callTime: document.getElementById('lead-call-time').value,
                                 message:  document.getElementById('lead-message').value.trim(),
                                 website:  document.getElementById('lead-website').value,

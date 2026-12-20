@@ -140,7 +140,7 @@ async function setLeadUtm(uid, apiKey, leadId, a) {
 
 // ---------------------------------------------------------- Odoo lead ----
 
-async function createOdooLead({ name, email, phone, location, callTime, message, attribution = {} }) {
+async function createOdooLead({ name, email, phone, location, contactMethod, callTime, message, attribution = {} }) {
   const apiKey = process.env.Odoo;
   if (!apiKey) throw new Error('Odoo env variable not set');
 
@@ -164,7 +164,7 @@ async function createOdooLead({ name, email, phone, location, callTime, message,
           <member><name>email_from</name><value><string>${esc(email)}</string></value></member>
           <member><name>phone</name><value><string>${esc(phone)}</string></value></member>
           <member><name>street</name><value><string>${esc(location)}</string></value></member>
-          <member><name>description</name><value><string>Source: Resiguard landing page&#10;Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Best time to call: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
+          <member><name>description</name><value><string>Source: Resiguard landing page&#10;Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Preferred contact: ${esc(contactMethod) || 'Not given'}&#10;Best time of day: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
         </struct></value>
       </data></array></value></param>
       <param><value><struct></struct></value></param>`);
@@ -181,7 +181,7 @@ async function createOdooLead({ name, email, phone, location, callTime, message,
 
 // --------------------------------------------------------------- Email ----
 
-async function sendNotificationEmail({ name, email, phone, location, callTime, message, attribution = {} }, odooResult) {
+async function sendNotificationEmail({ name, email, phone, location, contactMethod, callTime, message, attribution = {} }, odooResult) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
@@ -200,7 +200,8 @@ async function sendNotificationEmail({ name, email, phone, location, callTime, m
         ${row('Name', name)}
         ${row('Email', email)}
         ${row('Phone', phone)}
-        ${row('Best time to call', callTime)}
+        ${row('Preferred contact', contactMethod)}
+        ${row('Best time of day', callTime)}
         ${row('Location', location)}
         ${row('Received', when)}
         ${attributionLines(attribution).map(([label, value]) => row(label, value)).join('')}
@@ -235,15 +236,22 @@ async function sendNotificationEmail({ name, email, phone, location, callTime, m
 
 // ------------------------------------------------- Customer confirmation ----
 
-async function sendCustomerConfirmation({ name, email, message }) {
+async function sendCustomerConfirmation({ name, email, contactMethod, callTime, message }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
   const firstName = String(name).trim().split(/\s+/)[0];
+  // Follow the customer's stated preference; say nothing about method if none given.
+  const when = callTime && callTime !== 'Any time' ? `, in the ${callTime.toLowerCase()} if we can` : '';
+  const contactLine = contactMethod === 'Phone'
+    ? `Thanks for your enquiry. We've received it and will give you a call within one business day${when}.`
+    : contactMethod === 'Email'
+      ? "Thanks for your enquiry. We've received it and will reply by email within one business day."
+      : "Thanks for your enquiry. We've received it and will be in touch within one business day.";
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">
       <p>Hi ${esc(firstName)},</p>
-      <p>Thanks for your enquiry. We've received it and will be in touch within one business day, usually by phone.</p>
+      <p>${esc(contactLine)}</p>
       <p><strong>What happens next</strong></p>
       <ol style="padding-left:20px;margin:0 0 12px">
         <li>We'll talk through your build, your water supply and which package suits.</li>
@@ -257,7 +265,7 @@ async function sendCustomerConfirmation({ name, email, message }) {
 
   const text = [
     `Hi ${firstName},`, '',
-    "Thanks for your enquiry. We've received it and will be in touch within one business day, usually by phone.", '',
+    contactLine, '',
     'What happens next:',
     "1. We'll talk through your build, your water supply and which package suits.",
     "2. If you have plans, send them over by replying to this email and we'll give you a fixed price.",
@@ -301,7 +309,7 @@ module.exports = async function handler(req, res) {
   const email = str(body.email, 200);
   const phone = str(body.phone, 40);
   const location = str(body.location, 120);
-  const { callTime, message, attribution } = body;
+  const { contactMethod, callTime, message, attribution } = body;
 
   // Spam: honeypot filled in, or sent faster than a person could fill the form.
   // Answer as if it worked so bots don't learn, but save nothing. Logged in full
@@ -320,6 +328,7 @@ module.exports = async function handler(req, res) {
   const CALL_TIMES = ['Morning', 'Afternoon', 'Evening', 'Any time'];
   const lead = {
     name, email, phone, location,
+    contactMethod: ['Phone', 'Email'].includes(contactMethod) ? contactMethod : '',
     callTime: CALL_TIMES.includes(callTime) ? callTime : '',
     message: typeof message === 'string' ? message.trim().slice(0, 2000) : '',
     attribution: cleanAttribution(attribution),
