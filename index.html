@@ -920,10 +920,23 @@
                         <input id="lead-email" type="email" placeholder="Email Address"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
-                        <input id="lead-phone" type="tel" placeholder="Phone (optional)"
-                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <input id="lead-phone" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel"
+                            pattern="[0-9+\(\)\- ]{7,}" title="Please enter a phone number we can call you on"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
+                            required>
+                        <select id="lead-call-time" aria-label="Best time to call"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 text-slate-500">
+                            <option value="">Best time to call (optional)</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+                            <option>Any time</option>
+                        </select>
                         <input id="lead-location" type="text" placeholder="Build Location (Region)"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <textarea id="lead-message" rows="4" maxlength="2000"
+                            placeholder="Your message or question (optional)"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 resize-y"></textarea>
                         <button id="lead-submit" type="submit"
                             class="w-full bg-primary text-white font-display font-bold py-4 rounded-lg hover:brightness-110 hover:scale-105 active:scale-95 transition-all text-lg">
                             Send Enquiry
@@ -954,6 +967,8 @@
                                 email:    document.getElementById('lead-email').value.trim(),
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
+                                callTime: document.getElementById('lead-call-time').value,
+                                message:  document.getElementById('lead-message').value.trim(),
                                 attribution: window.rgTracking ? window.rgTracking.attribution() : {},
                             };
 
@@ -967,7 +982,7 @@
 
                                 if (data.success) {
                                     // Show success, hide form fields
-                                    this.querySelectorAll('input').forEach(el => el.value = '');
+                                    this.querySelectorAll('input, select, textarea').forEach(el => el.value = '');
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
                                     if (window.rgTracking) window.rgTracking.lead();
