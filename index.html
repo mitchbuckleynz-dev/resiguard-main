@@ -992,6 +992,18 @@
                     </form>
                     <script>
                         const leadFormOpenedAt = Date.now();
+                        // Phone is required unless the customer prefers to be contacted by email.
+                        (function () {
+                            const method = document.getElementById('lead-contact-method');
+                            const phone = document.getElementById('lead-phone');
+                            function sync() {
+                                const optional = method.value === 'Email';
+                                phone.required = !optional;
+                                phone.placeholder = optional ? 'Phone (optional)' : 'Phone';
+                            }
+                            method.addEventListener('change', sync);
+                            sync();
+                        })();
                         document.getElementById('lead-form').addEventListener('submit', async function(e) {
                             e.preventDefault();
                             const btn = document.getElementById('lead-submit');
@@ -1028,6 +1040,7 @@
                                 if (data.success) {
                                     // Show success, hide form fields
                                     this.querySelectorAll('input, select, textarea').forEach(el => el.value = '');
+                                    document.getElementById('lead-contact-method').dispatchEvent(new Event('change'));
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
                                     if (window.rgTracking) window.rgTracking.lead();

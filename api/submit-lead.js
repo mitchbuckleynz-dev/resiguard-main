@@ -322,8 +322,10 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ success: true });
   }
 
-  if (!name || !email || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Name, email and phone are required' });
+  // Phone is optional only when the customer chose to be contacted by email.
+  const phoneRequired = contactMethod !== 'Email';
+  if (!name || !email || (phoneRequired && !phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: phoneRequired ? 'Name, email and phone are required' : 'Name and email are required' });
   }
   const CALL_TIMES = ['Morning', 'Afternoon', 'Evening', 'Any time'];
   const lead = {
