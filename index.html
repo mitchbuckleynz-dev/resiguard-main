@@ -920,8 +920,18 @@
                         <input id="lead-email" type="email" placeholder="Email Address"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
-                        <input id="lead-phone" type="tel" placeholder="Phone (optional)"
-                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <input id="lead-phone" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel"
+                            pattern="[0-9+\(\)\- ]{7,}" title="Please enter a phone number we can call you on"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
+                            required>
+                        <select id="lead-call-time" aria-label="Best time to call"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 text-slate-500">
+                            <option value="">Best time to call (optional)</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+                            <option>Any time</option>
+                        </select>
                         <input id="lead-location" type="text" placeholder="Build Location (Region)"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
                         <button id="lead-submit" type="submit"
@@ -954,6 +964,7 @@
                                 email:    document.getElementById('lead-email').value.trim(),
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
+                                callTime: document.getElementById('lead-call-time').value,
                                 attribution: window.rgTracking ? window.rgTracking.attribution() : {},
                             };
 
@@ -967,7 +978,7 @@
 
                                 if (data.success) {
                                     // Show success, hide form fields
-                                    this.querySelectorAll('input').forEach(el => el.value = '');
+                                    this.querySelectorAll('input, select').forEach(el => el.value = '');
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
                                     if (window.rgTracking) window.rgTracking.lead();
