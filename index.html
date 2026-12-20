@@ -187,6 +187,10 @@
                             class="bg-accent text-white px-8 py-4 rounded-lg font-display font-bold text-lg hover:shadow-lg hover:shadow-accent/20 hover:scale-105 active:scale-95 transition-all inline-block text-center animate-pulse-slow">
                             See Packages &amp; Pricing
                         </a>
+                        <a href="#guide"
+                            class="text-white font-display font-semibold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors">
+                            Free guide: shrink your fire tank →
+                        </a>
                     </div>
 
                     <!-- Stats Ribbon -->
@@ -371,6 +375,80 @@
                 </div>
             </div>
 
+            <!-- Free guide download (email-gated) -->
+            <div id="guide" class="scroll-mt-24 mb-16 rounded-2xl bg-slate-900 text-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-3">
+                    <span class="inline-block bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">FREE GUIDE</span>
+                    <h3 class="text-2xl md:text-3xl font-display font-bold mb-3">Download our guide: how a sprinkler system can reduce your tank</h3>
+                    <p class="text-slate-300 mb-4">The Fire Service code asks rural homes for 45,000 L of firefighting water. With sprinklers it's 7,000 L. Our two-page guide explains the rule, compares the options, and shows where each NZ council stands.</p>
+                    <ul class="text-sm text-slate-300 space-y-1">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> The firefighting water code in plain English</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> Tank only vs sprinklers + smaller tank</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> Council-by-council guide for New Zealand</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <form id="guide-form" class="bg-white text-slate-900 rounded-xl p-6 space-y-3 shadow-2xl">
+                        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+                            <label for="guide-website">Website</label>
+                            <input id="guide-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <p class="font-display font-bold">Email me the guide</p>
+                        <input id="guide-name" type="text" placeholder="First name (optional)" autocomplete="given-name"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <input id="guide-email" type="email" placeholder="Email address" autocomplete="email" required
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <button id="guide-submit" type="submit"
+                            class="w-full bg-primary text-white font-display font-bold py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                            Send me the guide
+                        </button>
+                        <div id="guide-success" class="hidden text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
+                            ✅ Sent! Check your inbox. <a class="font-bold underline" href="/downloads/Resiguard-Firefighting-Water-Guide.pdf" target="_blank" rel="noopener">Or download it now</a>.
+                        </div>
+                        <div id="guide-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
+                            Something went wrong. Please email info@resiguard.co.nz and we'll send it over.
+                        </div>
+                        <p class="text-xs text-slate-500">We'll email you the guide and may follow up once. No spam.</p>
+                    </form>
+                    <script>
+                        (function () {
+                            const openedAt = Date.now();
+                            const form = document.getElementById('guide-form');
+                            form.addEventListener('submit', async function (e) {
+                                e.preventDefault();
+                                const btn = document.getElementById('guide-submit');
+                                const ok = document.getElementById('guide-success');
+                                const err = document.getElementById('guide-error');
+                                ok.classList.add('hidden'); err.classList.add('hidden');
+                                btn.disabled = true; btn.textContent = 'Sending...';
+                                try {
+                                    const res = await fetch('/api/submit-lead', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            type: 'guide',
+                                            name: document.getElementById('guide-name').value.trim(),
+                                            email: document.getElementById('guide-email').value.trim(),
+                                            website: document.getElementById('guide-website').value,
+                                            elapsedMs: Date.now() - openedAt,
+                                            attribution: window.rgTracking ? window.rgTracking.attribution() : {},
+                                        }),
+                                    });
+                                    const data = await res.json();
+                                    if (!data.success) throw new Error('failed');
+                                    form.querySelectorAll('input').forEach(function (el) { el.value = ''; });
+                                    btn.classList.add('hidden');
+                                    ok.classList.remove('hidden');
+                                } catch (x) {
+                                    err.classList.remove('hidden');
+                                    btn.disabled = false; btn.textContent = 'Send me the guide';
+                                }
+                            });
+                        })();
+                    </script>
+                </div>
+            </div>
+
             <h3 class="text-2xl font-display font-bold mb-8 text-center text-slate-900 dark:text-slate-100">Water Supply
                 Options</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -409,6 +487,8 @@
             <div class="mt-12 text-center">
                 <a href="#contact" class="text-primary font-bold hover:text-primary/80 transition-colors">Compare Tank
                     vs Sprinkler Costs for Your Build →</a>
+                <span class="mx-3 text-slate-300">|</span>
+                <a href="#guide" class="text-primary font-bold hover:text-primary/80 transition-colors">Download our free tank reduction guide →</a>
             </div>
         </section>
 
@@ -1097,6 +1177,7 @@
                         });
                     </script>
                     <div class="mt-6 text-sm text-slate-500">
+                        <p class="mb-2">Not ready to talk yet? <a href="#guide" class="font-bold text-primary hover:underline">Download our free guide on reducing your tank →</a></p>
                         <p>Or email us: <a href="mailto:info@resiguard.co.nz"
                                 class="font-bold text-slate-800 hover:text-primary">info@resiguard.co.nz</a></p>
                     </div>
