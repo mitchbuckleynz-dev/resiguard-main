@@ -14,6 +14,7 @@
     ga4: '',
     googleAds: 'AW-18643687351',
     googleAdsLeadLabel: '_x3nCJ2D0M8dELevgLpF',
+    googleAdsGuideLabel: 'TALWCPHZ9dAdELevgLpF', // "Guide download" (secondary, not used for bidding)
     metaPixel: '1045487261181838',
   };
 
@@ -112,10 +113,14 @@
     },
 
     // Call after a guide download request is saved. Deliberately NOT a "Lead":
-    // Meta ad sets promoting the guide optimise for CompleteRegistration instead,
-    // and Google Ads conversions stay counting real enquiries only.
+    // Meta ad sets promoting the guide optimise for CompleteRegistration instead.
+    // In Google Ads, "Guide download" is a SECONDARY conversion action: it shows in
+    // "All conv." for reporting but bidding still optimises for enquiries only.
     guideDownload: function () {
       if (window.gtag && CONFIG.ga4) window.gtag('event', 'sign_up', { method: 'firefighting_water_guide' });
+      if (window.gtag && CONFIG.googleAds && CONFIG.googleAdsGuideLabel) {
+        window.gtag('event', 'conversion', { send_to: CONFIG.googleAds + '/' + CONFIG.googleAdsGuideLabel });
+      }
       if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: 'Firefighting water guide' });
     },
   };
