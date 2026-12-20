@@ -934,6 +934,9 @@
                         </select>
                         <input id="lead-location" type="text" placeholder="Build Location (Region)"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
+                        <textarea id="lead-message" rows="4" maxlength="2000"
+                            placeholder="Your message or question (optional)"
+                            class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 resize-y"></textarea>
                         <button id="lead-submit" type="submit"
                             class="w-full bg-primary text-white font-display font-bold py-4 rounded-lg hover:brightness-110 hover:scale-105 active:scale-95 transition-all text-lg">
                             Send Enquiry
@@ -965,6 +968,7 @@
                                 phone:    document.getElementById('lead-phone').value.trim(),
                                 location: document.getElementById('lead-location').value.trim(),
                                 callTime: document.getElementById('lead-call-time').value,
+                                message:  document.getElementById('lead-message').value.trim(),
                                 attribution: window.rgTracking ? window.rgTracking.attribution() : {},
                             };
 
@@ -978,7 +982,7 @@
 
                                 if (data.success) {
                                     // Show success, hide form fields
-                                    this.querySelectorAll('input, select').forEach(el => el.value = '');
+                                    this.querySelectorAll('input, select, textarea').forEach(el => el.value = '');
                                     btn.classList.add('hidden');
                                     successEl.classList.remove('hidden');
                                     if (window.rgTracking) window.rgTracking.lead();

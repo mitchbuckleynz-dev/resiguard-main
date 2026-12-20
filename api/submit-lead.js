@@ -132,7 +132,7 @@ async function setLeadUtm(uid, apiKey, leadId, a) {
 
 // ---------------------------------------------------------- Odoo lead ----
 
-async function createOdooLead({ name, email, phone, location, callTime, attribution = {} }) {
+async function createOdooLead({ name, email, phone, location, callTime, message, attribution = {} }) {
   const apiKey = process.env.Odoo;
   if (!apiKey) throw new Error('Odoo env variable not set');
 
@@ -156,7 +156,7 @@ async function createOdooLead({ name, email, phone, location, callTime, attribut
           <member><name>email_from</name><value><string>${esc(email)}</string></value></member>
           <member><name>phone</name><value><string>${esc(phone)}</string></value></member>
           <member><name>street</name><value><string>${esc(location)}</string></value></member>
-          <member><name>description</name><value><string>Source: Resiguard landing page&#10;Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Best time to call: ${esc(callTime) || 'Not given'}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
+          <member><name>description</name><value><string>Source: Resiguard landing page&#10;Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Best time to call: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
         </struct></value>
       </data></array></value></param>
       <param><value><struct></struct></value></param>`);
@@ -173,7 +173,7 @@ async function createOdooLead({ name, email, phone, location, callTime, attribut
 
 // --------------------------------------------------------------- Email ----
 
-async function sendNotificationEmail({ name, email, phone, location, callTime, attribution = {} }, odooResult) {
+async function sendNotificationEmail({ name, email, phone, location, callTime, message, attribution = {} }, odooResult) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
@@ -197,6 +197,7 @@ async function sendNotificationEmail({ name, email, phone, location, callTime, a
         ${row('Received', when)}
         ${attributionLines(attribution).map(([label, value]) => row(label, value)).join('')}
       </table>
+      ${message ? `<h3 style="margin:16px 0 6px;font-size:15px">Message</h3><p style="margin:0;white-space:pre-wrap;background:#f5f5f5;padding:10px 12px;border-radius:6px">${esc(message)}</p>` : ''}
       <p style="margin:16px 0 0;color:#555;font-size:13px">${esc(crmLine)}</p>
       <p style="margin:4px 0 0;color:#555;font-size:13px">Reply to this email to respond to the customer directly.</p>
     </div>`;
@@ -234,7 +235,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { name, email, location, phone, callTime, attribution } = req.body || {};
+  const { name, email, location, phone, callTime, message, attribution } = req.body || {};
   if (!name || !email || !phone) {
     return res.status(400).json({ error: 'Name, email and phone are required' });
   }
@@ -242,6 +243,7 @@ module.exports = async function handler(req, res) {
   const lead = {
     name, email, phone, location,
     callTime: CALL_TIMES.includes(callTime) ? callTime : '',
+    message: typeof message === 'string' ? message.trim().slice(0, 2000) : '',
     attribution: cleanAttribution(attribution),
   };
 
