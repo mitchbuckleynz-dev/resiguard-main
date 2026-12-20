@@ -15,9 +15,9 @@ const ODOO_USER = 'mitch@sprinklerdesign.co.nz';
 const NOTIFY_TO   = process.env.NOTIFY_TO   || 'info@resiguard.co.nz';
 const NOTIFY_FROM = process.env.NOTIFY_FROM || 'Resiguard Website <noreply@resiguard.co.nz>';
 
-// Confirmation sent to the customer. Replies go to REPLY_TO, not to noreply.
-const CONFIRM_FROM = process.env.CONFIRM_FROM || 'Resiguard <noreply@resiguard.co.nz>';
-const CONFIRM_REPLY_TO = process.env.CONFIRM_REPLY_TO || 'info@resiguard.co.nz';
+// Confirmation sent to the customer, from Mitch's mailbox so replies land in Outlook.
+const CONFIRM_FROM = process.env.CONFIRM_FROM || 'Mitch Buckley - Resiguard <mitch@resiguard.co.nz>';
+const CONFIRM_REPLY_TO = process.env.CONFIRM_REPLY_TO || 'mitch@resiguard.co.nz';
 
 // Spam checks: a hidden "website" field people never see, and a minimum time
 // between the page loading and the form being sent.
