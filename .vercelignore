@@ -1,0 +1,14 @@
+# Working files that should not be served on the public site.
+*.md
+.agent
+.claude
+.github
+.devserver.ps1
+design
+docs
+hub.html
+shared
+sites
+tailwind.config.js
+temp_skills
+css/tailwind.css

@@ -1,56 +1,36 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html class="light" lang="en-NZ">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <script src="/js/tracking.js"></script>
-    <title>Residential Fire Sprinklers for NZ Rural Homes | Resiguard</title>
+    <title>Home Fire Sprinklers NZ | Designed to NZS 4517 | Resiguard</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/images/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-    <meta name="description"
-        content="Protect your rural NZ home with affordable, code-compliant fire sprinkler systems. We design, consent, supply heads and flex drops, and train your plumber. Clear fixed-price design packages." />
+    <meta name="description" content="Home fire sprinkler systems for New Zealand houses, designed to NZS 4517. Design packages from $1,500 + GST, consent documents, sprinkler heads and plumber training." />
+    <link rel="canonical" href="https://www.resiguard.co.nz/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Resiguard" />
+    <meta property="og:locale" content="en_NZ" />
+    <meta property="og:url" content="https://www.resiguard.co.nz/" />
+    <meta property="og:title" content="Home Fire Sprinklers NZ | Designed to NZS 4517 | Resiguard" />
+    <meta property="og:description" content="Home fire sprinkler systems for New Zealand houses, designed to NZS 4517. Design packages from $1,500 + GST, consent documents, sprinkler heads and plumber training." />
+    <meta property="og:image" content="https://www.resiguard.co.nz/images/og-resiguard.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/images/hero-background.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=cable,check,check_circle,close,expand_more,home_work,inventory_2,menu,person_off,plumbing,propane_tank,radio_button_checked,safety_check,timer,verified_user,water_drop&display=block"
         rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#369bba",
-                        "secondary": "#0f172a",
-                        "accent": "#f97316",
-                        "background-light": "#f8fafc", /* slightly cooler white */
-                        "background-dark": "#0f172a", /* slate-900 */
-                    },
-                    fontFamily: {
-                        "sans": ["Inter", "sans-serif"],
-                        "display": ["Lexend", "sans-serif"],
-                        "body": ["Inter", "sans-serif"],
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "2xl": "1rem",
-                        "full": "9999px"
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                },
-            },
-        }
-    </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -79,7 +59,13 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
     </style>
+    <!-- Compiled Tailwind. If you add classes, rebuild it: see "Styles" in README.md -->
+    <link rel="stylesheet" href="/css/site.css" />
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const observer = new IntersectionObserver((entries) => {
@@ -90,11 +76,164 @@
                 });
             }, { threshold: 0.1 }); // Trigger when 10% visible
 
-            document.querySelectorAll('section').forEach(section => {
+            // The hero is skipped so the first screen paints straight away.
+            document.querySelectorAll('section:not(#hero)').forEach(section => {
                 section.classList.add('reveal');
                 observer.observe(section);
             });
         });
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.resiguard.co.nz/#business",
+      "name": "Resiguard",
+      "legalName": "MFB NZ Limited",
+      "url": "https://www.resiguard.co.nz/",
+      "logo": "https://www.resiguard.co.nz/images/resiguard-logo-800.png",
+      "image": "https://www.resiguard.co.nz/images/og-resiguard.jpg",
+      "description": "Home fire sprinkler design to NZS 4517 for New Zealand houses, with building consent documents, optional supply of sprinkler heads and flex drops, and plumber training.",
+      "email": "info@resiguard.co.nz",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "452 Tauwhare Road, Matangi",
+        "addressLocality": "Hamilton",
+        "addressCountry": "NZ"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "New Zealand"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Sprinkler Design NZ",
+        "url": "https://www.sprinklerdesign.co.nz/"
+      },
+      "employee": {
+        "@type": "Person",
+        "name": "Mitch Buckley",
+        "jobTitle": "Fire sprinkler designer",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "New Zealand Certificate in Fixed Fire Protection Systems (Level 4)"
+        }
+      },
+      "knowsAbout": [
+        "Home fire sprinklers",
+        "NZS 4517",
+        "SNZ PAS 4509 firefighting water supplies"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.resiguard.co.nz/#website",
+      "url": "https://www.resiguard.co.nz/",
+      "name": "Resiguard",
+      "inLanguage": "en-NZ",
+      "publisher": {
+        "@id": "https://www.resiguard.co.nz/#business"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.resiguard.co.nz/#design-service",
+      "name": "Home fire sprinkler system design",
+      "serviceType": "Residential fire sprinkler design to NZS 4517",
+      "provider": {
+        "@id": "https://www.resiguard.co.nz/#business"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "New Zealand"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Essentials",
+          "description": "Design package for smaller homes: 3 bedrooms with double garage",
+          "price": "1500",
+          "priceCurrency": "NZD",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "1500", "priceCurrency": "NZD", "valueAddedTaxIncluded": false },
+          "url": "https://www.resiguard.co.nz/#pricing"
+        },
+        {
+          "@type": "Offer",
+          "name": "Standard",
+          "description": "Design package for medium homes: up to 5 bedrooms with triple garage",
+          "price": "2300",
+          "priceCurrency": "NZD",
+          "priceSpecification": { "@type": "PriceSpecification", "price": "2300", "priceCurrency": "NZD", "valueAddedTaxIncluded": false },
+          "url": "https://www.resiguard.co.nz/#pricing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.resiguard.co.nz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much do home fire sprinklers cost in NZ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fire and Emergency New Zealand says sprinklers for a new home cost about 2% of the build price on average. Resiguard's design packages are $1,500 or $2,300 + GST, with larger homes quoted. See what makes up the cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much firefighting water does a sprinklered home need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under SNZ PAS 4509:2008, a single family home with an approved sprinkler system and no town water needs 7,000 litres of firefighting water, compared with 45,000 litres without sprinklers. The sprinkler system's own supply is extra, and your council confirms the final figure. Read how the rule works."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to replace the sprinkler heads over time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No fixed expiry, but manufacturers typically recommend replacing or sample-testing sprinklers after 20 years. Any damaged or painted sprinkler must be replaced."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the sprinklers accidentally go off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Extremely rare. They are heat-activated (~68°C), not smoke-activated. Burning toast won't trigger them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to pay for maintenance each year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single house doesn't need a council warrant of fitness. NZS 4517 recommends simple owner checks: monthly, read the pressure gauge and run the test valve; yearly, look over every sprinkler and have any backflow device tested. Your installer can service the system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all the sprinklers go off at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Each head opens on its own when it gets hot enough, so only the ones closest to the fire go off. Hollywood gets this wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my existing plumber install the system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if they're authorised by the Plumbers, Gasfitters and Drainlayers Board — parts of the work are sanitary plumbing. We supply the design and Installer Pack, and can supply the heads and flex drops too; your plumber installs, tests and certifies it."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
 </head>
 
@@ -106,8 +245,7 @@
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-3">
                     <a href="#" class="block">
-                        <img src="/images/Resiguard-logo.png"
-                            alt="Resiguard" class="h-10 w-auto">
+                        <img src="/images/resiguard-logo-463.webp" width="463" height="128" alt="Resiguard home fire sprinklers" class="h-10 w-auto">
                     </a>
                 </div>
                 <nav class="hidden md:flex items-center gap-6">
@@ -127,7 +265,7 @@
                 </nav>
                 <button id="mobile-menu-btn" type="button" class="md:hidden -mr-2 p-2 rounded-lg hover:bg-primary/10"
                     aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
-                    <span class="material-symbols-outlined text-slate-900 dark:text-slate-100 block">menu</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-slate-900 dark:text-slate-100 block">menu</span>
                 </button>
             </div>
         </div>
@@ -164,20 +302,21 @@
     </header>
     <main>
         <!-- 1. HERO SECTION -->
-        <section class="relative w-full min-h-[85vh] flex items-center overflow-hidden py-16 md:py-20">
+        <section id="hero" class="relative w-full min-h-[85vh] flex items-center overflow-hidden py-16 md:py-20">
             <div class="absolute inset-0 z-0">
                 <div
                     class="absolute inset-0 bg-gradient-to-r from-background-dark/95 via-background-dark/70 to-transparent z-10">
                 </div>
                 <!-- Relevant background image -->
                 <div class="w-full h-full bg-cover bg-center"
-                    style="background-image: url('/images/hero-background.jpg')">
+                    style="background-image: url('/images/hero-background.webp')">
                 </div>
             </div>
             <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-3xl">
                     <!-- Option B Headline -->
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-6">
+                        <span class="block text-base md:text-lg font-semibold text-slate-200 mb-4">Home fire sprinklers for New Zealand houses</span>
                         When You're 30 Minutes From the Nearest Fire Station, <span class="text-primary">Every Second
                             Counts.</span>
                     </h1>
@@ -230,9 +369,9 @@
                         You've Got a Fire
                         Safety Decision to Make.</h2>
                     <div class="prose dark:prose-invert text-slate-600 dark:text-slate-400 leading-relaxed max-w-none">
-                        <p>If your new home is located beyond fire service coverage in rural New Zealand, your council's district plan usually requires a dedicated firefighting water supply under SNZ PAS 4509 — typically 45,000 litres for a house without sprinklers — plus earthworks, plumbing, and a chunk of your property.</p>
+                        <p>If your new home is located beyond fire service coverage in rural New Zealand, your council will often ask for a dedicated firefighting water supply under SNZ PAS 4509 — typically 45,000 litres for a house without sprinklers — plus earthworks, plumbing, and a chunk of your property.</p>
                         <p>The smarter alternative is a residential fire sprinkler system that protects your family from
-                            inside your ceiling, typically reduces the firefighting water requirement to 7,000 litres, and costs significantly less.</p>
+                            inside your ceiling, and under the same code reduces the firefighting water to <a href="/firefighting-water-tank" class="font-bold text-primary hover:underline">7,000 litres</a>, on top of the sprinkler system's own supply. Your council confirms the final figure.</p>
                         <p class="font-bold text-slate-800 dark:text-slate-200">Most homeowners discover this
                             requirement mid-way through the consent process. What should be an exciting build turns into
                             a stressful compliance scramble.</p>
@@ -249,7 +388,7 @@
                             Sprinklers Save Lives, Property, and Money</h3>
                         <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
                             Fire and Emergency New Zealand (FENZ) strongly recommends home fire sprinkler systems for
-                            any dwelling more than 10 minutes from a fire station. The evidence is overwhelming:
+                            houses more than a 10-minute response time from a fire station. The evidence is overwhelming:
                         </p>
                     </div>
 
@@ -257,36 +396,36 @@
                         <ul class="space-y-4">
                             <li class="flex items-start gap-3">
                                 <span
-                                    class="material-symbols-outlined text-primary mt-0.5 shrink-0">verified_user</span>
+                                    aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">verified_user</span>
                                 <span class="text-slate-700 dark:text-slate-300">Residential fire sprinklers control
                                     fires approximately <strong>96% of the time</strong>.</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">person_off</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">person_off</span>
                                 <span class="text-slate-700 dark:text-slate-300">Occupants in sprinkler-protected homes
                                     are roughly <strong>80% less likely to die</strong> in a house fire.</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">home_work</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">home_work</span>
                                 <span class="text-slate-700 dark:text-slate-300">Property damage is reduced by up to
                                     <strong>70%</strong> compared to unprotected homes.</span>
                             </li>
                         </ul>
                         <ul class="space-y-4">
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">water_drop</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">water_drop</span>
                                 <span class="text-slate-700 dark:text-slate-300">Sprinklers use <strong>120–220
                                         litres/min</strong> vs 1500+ litres/min from fire service hoses — far less water
                                     damage.</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">timer</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">timer</span>
                                 <span class="text-slate-700 dark:text-slate-300">A home fire doubles in size every 30
                                     seconds. Sprinklers buy at least <strong>10 extra minutes</strong> of escape
                                     time.</span>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">safety_check</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">safety_check</span>
                                 <span class="text-slate-700 dark:text-slate-300">Combined with interconnected smoke
                                     alarms, sprinklers reduce fire death risk by approximately
                                     <strong>82%</strong>.</span>
@@ -305,23 +444,10 @@
                         company. We're New Zealand's specialist residential fire sprinkler design team. We take your
                         building plans, design a fully NZS 4517-compliant sprinkler system, prepare the documentation
                         for council consent, and train your plumber to install it right.</p>
-                    <a href="#contact" class="text-primary font-bold hover:underline">Explore Our Design Packages →</a>
+                    <a href="#pricing" class="text-primary font-bold hover:underline">Explore Our Design Packages →</a>
+                    <span class="mx-3 text-slate-300">|</span>
+                    <a href="/home-fire-sprinklers" class="text-primary font-bold hover:underline">How home fire sprinklers work in NZ →</a>
                 </div>
-            </div>
-        </section>
-
-        <!-- SOCIAL PROOF -->
-        <section class="bg-primary/5 border-y border-primary/10 py-16">
-            <div class="max-w-5xl mx-auto px-4 text-center">
-                <div class="mb-4 text-primary">
-                    <span class="material-symbols-outlined text-4xl">format_quote</span>
-                </div>
-                <p class="text-xl md:text-2xl font-serif italic text-slate-700 dark:text-slate-300 mb-6">
-                    "We had no idea we needed fire sprinklers until deep in the consent process. Resiguard made it
-                    simple — designed the system, handled paperwork, plumber installed it in a day. Peace of mind we
-                    didn't know we needed."
-                </p>
-                <p class="font-bold text-slate-900 dark:text-slate-100">— Sarah & Mark, Waikato</p>
             </div>
         </section>
 
@@ -341,15 +467,15 @@
                     <h3 class="text-xl font-display font-bold mb-4 text-slate-500">The Old Way (Tanks Only)</h3>
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3 text-slate-500"><span
-                                class="material-symbols-outlined">close</span> 45,000L dedicated fire water</li>
+                                aria-hidden="true" class="material-symbols-outlined">close</span> 45,000L dedicated fire water</li>
                         <li class="flex items-center gap-3 text-slate-500"><span
-                                class="material-symbols-outlined">close</span> Huge earthworks & plumbing costs</li>
+                                aria-hidden="true" class="material-symbols-outlined">close</span> Huge earthworks & plumbing costs</li>
                         <li class="flex items-center gap-3 text-slate-500"><span
-                                class="material-symbols-outlined">close</span> Takes up valuable land</li>
+                                aria-hidden="true" class="material-symbols-outlined">close</span> Takes up valuable land</li>
                         <li class="flex items-center gap-3 text-slate-500"><span
-                                class="material-symbols-outlined">close</span> No active fire protection</li>
+                                aria-hidden="true" class="material-symbols-outlined">close</span> No active fire protection</li>
                         <li class="flex items-center gap-3 text-slate-500"><span
-                                class="material-symbols-outlined">close</span> 2-3 Ugly tanks right by your new home
+                                aria-hidden="true" class="material-symbols-outlined">close</span> 2-3 Ugly tanks right by your new home
                         </li>
                     </ul>
                 </div>
@@ -362,16 +488,16 @@
                     <h3 class="text-xl font-display font-bold mb-4 text-primary">The Solution (Sprinklers)</h3>
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3"><span
-                                class="material-symbols-outlined text-primary">check</span> <strong>Reduced water
+                                aria-hidden="true" class="material-symbols-outlined text-primary">check</span> <strong>Reduced water
                                 requirement</strong></li>
                         <li class="flex items-center gap-3"><span
-                                class="material-symbols-outlined text-primary">check</span> Uses domestic supply or
+                                aria-hidden="true" class="material-symbols-outlined text-primary">check</span> Uses domestic supply or
                             small tank</li>
                         <li class="flex items-center gap-3"><span
-                                class="material-symbols-outlined text-primary">check</span> <strong>Saves $8k - $15k+
+                                aria-hidden="true" class="material-symbols-outlined text-primary">check</span> <strong>Saves $8k - $15k+
                                 typically</strong></li>
                         <li class="flex items-center gap-3"><span
-                                class="material-symbols-outlined text-primary">check</span> Active protection for your
+                                aria-hidden="true" class="material-symbols-outlined text-primary">check</span> Active protection for your
                             family</li>
                     </ul>
                 </div>
@@ -382,11 +508,11 @@
                 <div class="md:col-span-3">
                     <span class="inline-block bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4">FREE GUIDE</span>
                     <h3 class="text-2xl md:text-3xl font-display font-bold mb-3">Download our guide: how a sprinkler system can reduce your tank</h3>
-                    <p class="text-slate-300 mb-4">The Fire Service code asks rural homes for 45,000 L of firefighting water. With sprinklers it's 7,000 L. Our two-page guide explains the rule, compares the options, and shows where each NZ council stands.</p>
+                    <p class="text-slate-300 mb-4">The Fire Service code asks rural homes for 45,000 L of firefighting water. With sprinklers it's 7,000 L, plus the sprinkler system's own supply. Our guide explains the rule, compares the options, and shows where each NZ council stands.</p>
                     <ul class="text-sm text-slate-300 space-y-1">
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> The firefighting water code in plain English</li>
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> Tank only vs sprinklers + smaller tank</li>
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check</span> Council-by-council guide for New Zealand</li>
+                        <li class="flex items-center gap-2"><span aria-hidden="true" class="material-symbols-outlined text-primary text-base">check</span> The firefighting water code in plain English</li>
+                        <li class="flex items-center gap-2"><span aria-hidden="true" class="material-symbols-outlined text-primary text-base">check</span> Tank only vs sprinklers + smaller tank</li>
+                        <li class="flex items-center gap-2"><span aria-hidden="true" class="material-symbols-outlined text-primary text-base">check</span> Council-by-council guide for New Zealand</li>
                     </ul>
                 </div>
                 <div class="md:col-span-2">
@@ -396,9 +522,9 @@
                             <input id="guide-website" type="text" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         <p class="font-display font-bold">Email me the guide</p>
-                        <input id="guide-name" type="text" placeholder="First name" autocomplete="given-name" required
+                        <input id="guide-name" type="text" placeholder="First name" aria-label="First name" autocomplete="given-name" required
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
-                        <input id="guide-email" type="email" placeholder="Email address" autocomplete="email" required
+                        <input id="guide-email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
                         <button id="guide-submit" type="submit"
                             class="w-full bg-primary text-white font-display font-bold py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all">
@@ -410,7 +536,7 @@
                         <div id="guide-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
                             Something went wrong. Please email info@resiguard.co.nz and we'll send it over.
                         </div>
-                        <p class="text-xs text-slate-500">We'll email you the guide and may follow up once. No spam.</p>
+                        <p class="text-xs text-slate-500">We'll email you the guide and may follow up once. No spam. <a href="/privacy" class="underline">Privacy Policy</a></p>
                     </form>
                     <script>
                         (function () {
@@ -459,7 +585,7 @@
                     class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:-translate-y-1 transition-transform duration-300">
                     <div
                         class="bg-blue-100 dark:bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                        <span class="material-symbols-outlined">water_drop</span>
+                        <span aria-hidden="true" class="material-symbols-outlined">water_drop</span>
                     </div>
                     <h4 class="font-bold mb-2">Mains Water Connection</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-400">Direct connection for properties with council
@@ -469,7 +595,7 @@
                     class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
                     <div
                         class="bg-blue-100 dark:bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                        <span class="material-symbols-outlined">propane_tank</span>
+                        <span aria-hidden="true" class="material-symbols-outlined">propane_tank</span>
                     </div>
                     <h4 class="font-bold mb-2">Pump & Tank System</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-400">Integrated with your existing water tank. We
@@ -479,7 +605,7 @@
                     class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
                     <div
                         class="bg-blue-100 dark:bg-blue-900/30 w-12 h-12 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-                        <span class="material-symbols-outlined">plumbing</span>
+                        <span aria-hidden="true" class="material-symbols-outlined">plumbing</span>
                     </div>
                     <h4 class="font-bold mb-2">Integrated Plumbing Connection</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-400">Your sprinkler system connects directly to
@@ -492,6 +618,8 @@
                     vs Sprinkler Costs for Your Build →</a>
                 <span class="mx-3 text-slate-300">|</span>
                 <a href="#guide" class="text-primary font-bold hover:text-primary/80 transition-colors">Download our free tank reduction guide →</a>
+                <span class="mx-3 text-slate-300">|</span>
+                <a href="/firefighting-water-tank" class="text-primary font-bold hover:text-primary/80 transition-colors">45,000 L or 7,000 L: the rule explained →</a>
             </div>
         </section>
 
@@ -509,29 +637,28 @@
 
                         <h3 class="text-xl font-display font-bold mb-4 text-primary">How They Work</h3>
                         <p class="text-slate-400 mb-6">Residential fire sprinklers are activated by heat (~68°C), not
-                            smoke. Only the head directly above the fire activates. The rest stay sealed.</p>
+                            smoke. Only the heads closest to the fire activate. The rest stay sealed.</p>
 
                         <ul class="space-y-4 mb-8">
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-1">check_circle</span>
                                 <div>
                                     <strong class="block text-white">Heat Activated</strong>
                                     <span class="text-sm text-slate-400">Glass bulb shatters at specific temp.</span>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-1">check_circle</span>
                                 <div>
                                     <strong class="block text-white">Individual Activation</strong>
-                                    <span class="text-sm text-slate-400">Only the head above the fire goes off.</span>
+                                    <span class="text-sm text-slate-400">Only the heads closest to the fire go off.</span>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                <span aria-hidden="true" class="material-symbols-outlined text-primary mt-1">check_circle</span>
                                 <div>
                                     <strong class="block text-white">Entirely Mechanical</strong>
-                                    <span class="text-sm text-slate-400">Works without power, internet, or
-                                        batteries.</span>
+                                    <span class="text-sm text-slate-400">The heads need no power, internet or batteries. If you're on tank water, the pump needs power.</span>
                                 </div>
                             </li>
                         </ul>
@@ -580,13 +707,13 @@
                     <p class="font-bold mb-2">Key Features:</p>
                     <ul class="space-y-2 mb-6 text-sm text-slate-700 dark:text-slate-300">
                         <li class="flex items-center gap-2"><span
-                                class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span> RF
+                                aria-hidden="true" class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span> RF
                             Wireless Interconnection (No Wi-Fi needed)</li>
                         <li class="flex items-center gap-2"><span
-                                class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span>
+                                aria-hidden="true" class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span>
                             10-year sealed lithium batteries</li>
                         <li class="flex items-center gap-2"><span
-                                class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span>
+                                aria-hidden="true" class="material-symbols-outlined text-red-500 text-sm">radio_button_checked</span>
                             Photoelectric detection</li>
                     </ul>
                     <p class="text-xs text-slate-500 italic">Since Nov 2024, interconnected alarms are mandatory for new
@@ -613,19 +740,19 @@
             </div>
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                    <span class="material-symbols-outlined text-primary text-3xl mb-3">water_drop</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary text-3xl mb-3">water_drop</span>
                     <h3 class="font-display font-bold text-lg mb-2">Residential Sprinkler Heads</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400">Concealed, semi-recessed pendent and sidewall
                         heads, listed for residential use and matched to your hydraulic design.</p>
                 </div>
                 <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                    <span class="material-symbols-outlined text-primary text-3xl mb-3">cable</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary text-3xl mb-3">cable</span>
                     <h3 class="font-display font-bold text-lg mb-2">Flex Drops &amp; Brackets</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400">Braided stainless flex drops and ceiling
                         brackets in the lengths your layout needs, so each head goes in fast.</p>
                 </div>
                 <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                    <span class="material-symbols-outlined text-primary text-3xl mb-3">inventory_2</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-primary text-3xl mb-3">inventory_2</span>
                     <h3 class="font-display font-bold text-lg mb-2">Escutcheons &amp; Cover Plates</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400">White semi-recessed escutcheon plates and
                         concealed cover plates to suit your ceilings, plus spare heads and a head wrench.</p>
@@ -722,21 +849,21 @@
                     <h3 class="text-xl font-display font-bold mb-6">What You Receive</h3>
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3">
-                            <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
+                            <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
                             <span class="text-slate-600 dark:text-slate-400 text-sm"><strong
                                     class="text-slate-900 dark:text-slate-100">Design Package</strong> – sprinkler
                                 layout drawings, hydraulic calculations, water supply record and a PS1-style design
                                 certificate for your building consent.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
+                            <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
                             <span class="text-slate-600 dark:text-slate-400 text-sm"><strong
                                     class="text-slate-900 dark:text-slate-100">Installer Pack</strong> – the test,
                                 commissioning and certification forms your plumber completes (pressure test, NZS 4517
                                 flow test, Appendix A checklist, Appendix H declaration, as-builts).</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <span class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
+                            <span aria-hidden="true" class="material-symbols-outlined text-primary mt-0.5 shrink-0">check_circle</span>
                             <span class="text-slate-600 dark:text-slate-400 text-sm"><strong
                                     class="text-slate-900 dark:text-slate-100">Owner's Manual template</strong> –
                                 completed by your plumber and left on site, with monthly and yearly owner checks and a
@@ -782,21 +909,21 @@
                     <h3 class="text-xl font-display font-bold mb-2">Essentials</h3>
                     <p class="text-sm text-slate-500 mb-6">For smaller homes, 3 bedroom with double garage.</p>
                     <div class="text-3xl font-display font-bold mb-6 text-slate-900 dark:text-slate-100">$<span
-                            class="text-lg">1,500</span></div>
+                            class="text-lg">1,500</span> <span class="text-lg">+ GST</span></div>
                     <ul class="space-y-4 mb-8 text-sm">
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Full NZS 4517
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Full NZS 4517
                             design</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Hydraulic
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Hydraulic
                             calculations</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Consent
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Consent
                             documentation</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Installer Pack (test &amp; certification forms) + Owner's Manual template</li>
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Installer Pack (test &amp; certification forms) + Owner's Manual template</li>
                     </ul>
-                    <a href="#contact" data-package="Essentials" data-package-label="Essentials ($1,500)"
+                    <a href="#contact" data-package="Essentials" data-package-label="Essentials ($1,500 + GST)"
                         class="block w-full py-3 rounded-lg border border-primary text-primary font-display font-bold text-center hover:bg-primary hover:text-white transition-all">Select
                         Essentials</a>
                 </div>
@@ -810,23 +937,23 @@
                     <h3 class="text-xl font-display font-bold mb-2">Standard</h3>
                     <p class="text-sm text-slate-400 mb-6">For medium homes up to 5 bedrooms with triple garage.
                     </p>
-                    <div class="text-3xl font-display font-bold mb-6">$<span class="text-lg">2,300</span></div>
+                    <div class="text-3xl font-display font-bold mb-6">$<span class="text-lg">2,300</span> <span class="text-lg">+ GST</span></div>
                     <ul class="space-y-4 mb-8 text-sm text-slate-300">
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Everything in
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Everything in
                             Essentials</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Council
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Council
                             consent documentation supplied</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Pump/tank
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Pump/tank
                             specs</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Pre-install design clarification call with your plumber</li>
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Pre-install design clarification call with your plumber</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Water supply assessment (mains or tank &amp; pump)</li>
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Water supply assessment (mains or tank &amp; pump)</li>
                     </ul>
-                    <a href="#contact" data-package="Standard" data-package-label="Standard ($2,300)"
+                    <a href="#contact" data-package="Standard" data-package-label="Standard ($2,300 + GST)"
                         class="block w-full py-3 rounded-lg bg-primary text-white font-display font-bold text-center hover:brightness-110 transition-all">Select
                         Standard</a>
                 </div>
@@ -842,15 +969,15 @@
                             class="text-lg">Quote on Request</span></div>
                     <ul class="space-y-4 mb-8 text-sm">
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Everything in
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Everything in
                             Standard</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Specific
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Specific
                             pricing for your large home</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Council design queries handled</li>
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Council design queries handled</li>
                         <li class="flex items-start gap-2"><span
-                                class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Owner monthly-check how-to video</li>
+                                aria-hidden="true" class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Owner monthly-check how-to video</li>
                     </ul>
                     <a href="#contact" data-package="Premium" data-package-label="Premium (quote on request)"
                         class="block w-full py-3 rounded-lg border border-primary text-primary font-display font-bold text-center hover:bg-primary hover:text-white transition-all">Select
@@ -862,6 +989,8 @@
                 <p class="text-slate-500 text-sm mb-4">Includes a full materials schedule (sprinklers, pipe, valves, test kit, pump spec) for your plumber to source from their wholesaler.
                 </p>
                 <a href="#contact" class="font-bold underline">Request a Custom Quote for Complex Builds</a>
+                <span class="mx-3 text-slate-300">|</span>
+                <a href="/home-fire-sprinkler-cost" class="font-bold underline">What do home fire sprinklers cost in NZ?</a>
             </div>
         </section>
 
@@ -869,13 +998,38 @@
         <section id="faq" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-display font-bold mb-12 text-center">Common Questions</h2>
             <div class="space-y-4">
+                <!-- Cost and water -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <details class="group p-6">
+                        <summary class="flex justify-between items-center font-bold cursor-pointer">
+                            <span>How much do home fire sprinklers cost in NZ?</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                        </summary>
+                        <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
+                            Fire and Emergency New Zealand says sprinklers for a new home cost about 2% of the build price on average. Resiguard's design packages are $1,500 or $2,300 + GST, with larger homes quoted. <a href="/home-fire-sprinkler-cost" class="font-bold text-primary hover:underline">See what makes up the cost</a>.
+                        </div>
+                    </details>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <details class="group p-6">
+                        <summary class="flex justify-between items-center font-bold cursor-pointer">
+                            <span>How much firefighting water does a sprinklered home need?</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                        </summary>
+                        <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
+                            Under SNZ PAS 4509:2008, a single family home with an approved sprinkler system and no town water needs 7,000 litres of firefighting water, compared with 45,000 litres without sprinklers. The sprinkler system's own supply is extra, and your council confirms the final figure. <a href="/firefighting-water-tank" class="font-bold text-primary hover:underline">Read how the rule works</a>.
+                        </div>
+                    </details>
+                </div>
                 <!-- Q1 -->
                 <div
                     class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>Do I need to replace the sprinkler heads over time?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
                             No fixed expiry, but manufacturers typically recommend replacing or sample-testing sprinklers after 20 years. Any damaged or painted sprinkler must be replaced.
@@ -888,7 +1042,7 @@
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>What if the sprinklers accidentally go off?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
                             Extremely rare. They are heat-activated (~68°C), not smoke-activated. Burning toast won't
@@ -902,10 +1056,10 @@
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>How reliable are residential fire sprinklers?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
-                            ~96% effectiveness. It's a simple mechanical system with no electronics to fail.
+                            ~96% effectiveness. The sprinkler heads are mechanical, with no electronics to fail. If your system runs from a tank, the pump needs power, so we cover that in the design.
                         </div>
                     </details>
                 </div>
@@ -915,7 +1069,7 @@
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>Do I have to pay for maintenance each year?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
                             A single house doesn't need a council warrant of fitness. NZS 4517 recommends simple owner checks: monthly, read the pressure gauge and run the test valve; yearly, look over every sprinkler and have any backflow device tested. Your installer can service the system.
@@ -928,10 +1082,10 @@
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>Do all the sprinklers go off at once?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
-                            No. Only the one above the fire. Hollywood gets this wrong.
+                            No. Each head opens on its own when it gets hot enough, so only the ones closest to the fire go off. Hollywood gets this wrong.
                         </div>
                     </details>
                 </div>
@@ -941,7 +1095,7 @@
                     <details class="group p-6">
                         <summary class="flex justify-between items-center font-bold cursor-pointer">
                             <span>Can my existing plumber install the system?</span>
-                            <span class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
+                            <span aria-hidden="true" class="material-symbols-outlined transition group-open:rotate-180">expand_more</span>
                         </summary>
                         <div class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed group-open:animate-fadeIn">
                             Yes, if they're authorised by the Plumbers, Gasfitters and Drainlayers Board — parts of the work are sanitary plumbing. We supply the design and Installer Pack, and can supply the heads and flex drops too; your plumber installs, tests and certifies it.
@@ -965,16 +1119,16 @@
                         <h4 class="font-display font-bold mb-2">What We Cover:</h4>
                         <ul class="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-400">
                             <li class="flex items-center gap-2"><span
-                                    class="material-symbols-outlined text-primary text-xs">check</span> Head placement
+                                    aria-hidden="true" class="material-symbols-outlined text-primary text-xs">check</span> Head placement
                                 rules</li>
                             <li class="flex items-center gap-2"><span
-                                    class="material-symbols-outlined text-primary text-xs">check</span> Pipe joining &
+                                    aria-hidden="true" class="material-symbols-outlined text-primary text-xs">check</span> Pipe joining &
                                 Flex drops</li>
                             <li class="flex items-center gap-2"><span
-                                    class="material-symbols-outlined text-primary text-xs">check</span> Pressure testing
+                                    aria-hidden="true" class="material-symbols-outlined text-primary text-xs">check</span> Pressure testing
                             </li>
                             <li class="flex items-center gap-2"><span
-                                    class="material-symbols-outlined text-primary text-xs">check</span> Commissioning
+                                    aria-hidden="true" class="material-symbols-outlined text-primary text-xs">check</span> Commissioning
                                 'bucket test'</li>
                         </ul>
                     </div>
@@ -993,12 +1147,11 @@
         <!-- 10. ABOUT US -->
         <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
             <div class="text-center max-w-3xl mx-auto">
-                <img src="/images/Resiguard-logo.png"
-                    alt="Resiguard" class="h-16 w-auto mx-auto mb-8">
+                <img src="/images/resiguard-logo-463.webp" width="463" height="128" loading="lazy" alt="Resiguard" class="h-16 w-auto mx-auto mb-8">
                 <h2 class="text-3xl font-display font-bold mb-6">New Zealand's Residential Fire Sprinkler Specialists
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-8">
-                    Resiguard specializes in NZS 4517-compliant systems for New Zealand homes. We provide design, building consent documentation and plumber training. Installation, commissioning and sign-off are carried out by your authorised plumber. Designs are by Mitch Buckley (New Zealand Certificate in Fixed Fire Protection Systems (Level 4); registered PS1 author with Auckland Council). Our mission is to
+                    Resiguard specialises in NZS 4517-compliant systems for New Zealand homes. We provide design, building consent documentation and plumber training. Installation, commissioning and sign-off are carried out by your authorised plumber. Designs are by Mitch Buckley (New Zealand Certificate in Fixed Fire Protection Systems (Level 4); registered PS1 author with Auckland Council). Our mission is to
                     make fire sprinkler protection accessible, affordable, and straightforward for every New
                     Zealand homeowner.
                 </p>
@@ -1030,7 +1183,7 @@
                 <div id="lead-card-home"></div>
                 <div id="lead-card" class="relative z-10 max-w-lg mx-auto bg-white text-slate-900 p-8 rounded-2xl shadow-2xl">
                     <button id="lead-close" type="button" aria-label="Close" class="hidden absolute top-3 right-3 size-10 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100">
-                        <span class="material-symbols-outlined">close</span>
+                        <span aria-hidden="true" class="material-symbols-outlined">close</span>
                     </button>
                     <h2 id="lead-heading" class="text-3xl font-display font-bold mb-2">Let's Talk Protection</h2>
                     <p id="lead-intro" class="text-slate-500 mb-8">Questions about a package or supply? Send us a message.</p>
@@ -1042,13 +1195,13 @@
                             <input id="lead-website" type="text" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         <input id="lead-package" type="hidden" value="">
-                        <input id="lead-name" type="text" placeholder="Full Name"
+                        <input id="lead-name" type="text" placeholder="Full Name" aria-label="Full name" autocomplete="name"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
-                        <input id="lead-email" type="email" placeholder="Email Address"
+                        <input id="lead-email" type="email" placeholder="Email Address" aria-label="Email address" autocomplete="email"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
-                        <input id="lead-phone" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel"
+                        <input id="lead-phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel" inputmode="tel"
                             pattern="[0-9+\(\)\- ]{7,}" title="Please enter a phone number we can call you on"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50"
                             required>
@@ -1066,15 +1219,16 @@
                             <option>Evening</option>
                             <option>Any time</option>
                         </select>
-                        <input id="lead-location" type="text" placeholder="Build Location (Region)"
+                        <input id="lead-location" type="text" placeholder="Build Location (Region)" aria-label="Build location (region)"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50">
                         <textarea id="lead-message" rows="4" maxlength="2000"
-                            placeholder="Your message or question (optional)"
+                            placeholder="Your message or question (optional)" aria-label="Your message or question"
                             class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-primary focus:ring-primary bg-slate-50 resize-y"></textarea>
                         <button id="lead-submit" type="submit"
                             class="w-full bg-primary text-white font-display font-bold py-4 rounded-lg hover:brightness-110 hover:scale-105 active:scale-95 transition-all text-lg">
                             Send Enquiry
                         </button>
+                        <p class="text-xs text-slate-500 text-center">We'll use your details to reply to your enquiry. <a href="/privacy" class="underline">Privacy Policy</a></p>
                         <!-- Feedback messages -->
                         <div id="lead-success" class="hidden text-center py-3 px-4 bg-green-50 border border-green-200 rounded-lg text-green-700 font-medium">
                             ✅ Thanks! We'll be in touch within one business day. A confirmation is on its way to your inbox.
@@ -1204,11 +1358,10 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                 <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center gap-2 text-white mb-6">
-                        <img src="/images/Resiguard-logo-WHITE.png"
-                            alt="Resiguard" class="h-8 w-auto">
+                        <img src="/images/resiguard-logo-white-463.webp" width="463" height="128" loading="lazy" alt="Resiguard" class="h-8 w-auto">
                     </div>
                     <p class="text-sm leading-relaxed mb-4">
-                        Redefining fire protection for high-end residential architecture across Aotearoa New Zealand.
+                        Home fire sprinkler design for houses across Aotearoa New Zealand.
                     </p>
                 </div>
 
@@ -1220,6 +1373,9 @@
                         <li><a class="hover:text-primary transition-colors" href="#pricing">Packages</a></li>
                         <li><a class="hover:text-primary transition-colors" href="#faq">FAQ</a></li>
                         <li><a class="hover:text-primary transition-colors" href="#about">About Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="/home-fire-sprinklers">Home Fire Sprinklers in NZ</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="/home-fire-sprinkler-cost">Sprinkler Costs</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="/firefighting-water-tank">Firefighting Water Tanks</a></li>
                     </ul>
                 </div>
 
@@ -1238,8 +1394,8 @@
                     <a class="hover:text-white underline" href="https://www.sprinklerdesign.co.nz" target="_blank"
                         rel="noopener">Sprinkler Design NZ</a>.</p>
                 <div class="flex gap-6">
-                    <a class="hover:text-white" href="#">Privacy Policy</a>
-                    <a class="hover:text-white" href="#">Terms of Service</a>
+                    <a class="hover:text-white" href="/privacy">Privacy Policy</a>
+                    <a class="hover:text-white" href="/terms">Terms of Use</a>
                 </div>
             </div>
         </div>

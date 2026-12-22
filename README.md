@@ -34,6 +34,21 @@ Resiguard/
 └── README.md               # This file
 ```
 
+## Styles
+
+The live site is the HTML files in the repo root, deployed by Vercel. There is no build step on deploy: `css/site.css` is compiled Tailwind and is committed.
+
+If you add or change Tailwind classes in any root HTML file, rebuild it and commit the result:
+
+```bash
+npm install --no-save tailwindcss@3.4.17 @tailwindcss/forms@0.5.10 @tailwindcss/container-queries@0.1.1
+npx tailwindcss -c tailwind.config.js -i css/tailwind.css -o css/site.css --minify
+```
+
+New Material Symbols icons must also be added, in alphabetical order, to `icon_names` in the Google Fonts link of that page.
+
+New pages need a line in `sitemap.xml`. When page facts change, update the visible text, the JSON-LD block and the "Last checked" date together.
+
 ## 🚀 Deployment
 
 This site is configured for automatic deployment to GitHub Pages via GitHub Actions.
