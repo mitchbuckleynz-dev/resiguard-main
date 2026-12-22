@@ -8,7 +8,8 @@
   },
   "redirects": [
     { "source": "/hub", "destination": "https://www.resiguard.co.nz/", "permanent": true },
-    { "source": "/sites/:path*", "destination": "https://www.resiguard.co.nz/", "permanent": true }
+    { "source": "/sites/:path*", "destination": "https://www.resiguard.co.nz/", "permanent": true },
+    { "source": "/review", "destination": "https://search.google.com/local/writereview?placeid=ChIJC9tSzlYZbW0RTDl_dd0GmsA", "permanent": false }
   ],
   "headers": [
     {
