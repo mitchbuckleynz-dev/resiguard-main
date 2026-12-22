@@ -5,5 +5,15 @@
     "api/submit-lead.js": {
       "includeFiles": "downloads/**"
     }
-  }
+  },
+  "redirects": [
+    { "source": "/hub", "destination": "https://www.resiguard.co.nz/", "permanent": true },
+    { "source": "/sites/:path*", "destination": "https://www.resiguard.co.nz/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
 }
