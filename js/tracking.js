@@ -116,12 +116,13 @@
     // Meta ad sets promoting the guide optimise for CompleteRegistration instead.
     // In Google Ads, "Guide download" is a SECONDARY conversion action: it shows in
     // "All conv." for reporting but bidding still optimises for enquiries only.
-    guideDownload: function () {
-      if (window.gtag && CONFIG.ga4) window.gtag('event', 'sign_up', { method: 'firefighting_water_guide' });
+    guideDownload: function (guide) {
+      var isSprinkler = guide === 'sprinklers';
+      if (window.gtag && CONFIG.ga4) window.gtag('event', 'sign_up', { method: isSprinkler ? 'home_sprinkler_guide' : 'firefighting_water_guide' });
       if (window.gtag && CONFIG.googleAds && CONFIG.googleAdsGuideLabel) {
         window.gtag('event', 'conversion', { send_to: CONFIG.googleAds + '/' + CONFIG.googleAdsGuideLabel });
       }
-      if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: 'Firefighting water guide' });
+      if (window.fbq) window.fbq('track', 'CompleteRegistration', { content_name: isSprinkler ? 'Home sprinkler guide' : 'Firefighting water guide' });
     },
   };
 })();
