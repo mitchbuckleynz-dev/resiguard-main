@@ -30,21 +30,44 @@ const PACKAGES = {
   Premium: 'Premium (quote on request)',
 };
 
-// Free firefighting water guide (PDF). Emailed to anyone who asks for it on the
-// site, and attached to every enquiry confirmation. Read from the deployed files
-// (vercel.json includeFiles); falls back to the public URL if that fails.
-const GUIDE_FILE = 'Resiguard-Firefighting-Water-Guide.pdf';
-const GUIDE_URL = `https://www.resiguard.co.nz/downloads/${GUIDE_FILE}`;
-let guideBase64 = null;
-function guideAttachment() {
+// Free guides (PDF), emailed to anyone who asks for one on the site. The water
+// guide is also attached to every enquiry confirmation. Read from the deployed
+// files (vercel.json includeFiles); falls back to the public URL if that fails.
+const GUIDES = {
+  water: {
+    file: 'Resiguard-Firefighting-Water-Guide.pdf',
+    title: 'Firefighting water guide',
+    subject: 'Your guide: reducing your firefighting water tank - Resiguard',
+    points: [
+      'Rural homes without town water usually need 45,000 litres stored for the fire brigade.',
+      'Under the Fire Service code (SNZ PAS 4509), a home with a sprinkler system to NZS 4517 needs 7,000 litres.',
+      'How your council applies that varies. The back page shows where each council stands.',
+    ],
+    next: "Always confirm the final requirement with your council before you buy a tank. If you'd like us to check your council's rule or price a sprinkler design, just reply to this email or see our packages at",
+  },
+  sprinklers: {
+    file: 'Resiguard-Home-Sprinkler-Guide.pdf',
+    title: 'Home sprinkler guide',
+    subject: 'Your home fire sprinkler guide - Resiguard',
+    points: [
+      'Sprinklers react to heat, not smoke, and only the ones closest to the fire open.',
+      'A system for a single house is designed to NZS 4517. A qualified plumber installs it.',
+      'Page 2 has a checklist of what to have ready before you talk to a designer.',
+    ],
+    next: "Got plans? Reply to this email with them and we'll tell you which design package fits. They start at $1,500 + GST, and you can compare them at",
+  },
+};
+const guideUrl = (guide) => `https://www.resiguard.co.nz/downloads/${guide.file}`;
+const guideBase64 = {};
+function guideAttachment({ file }) {
   try {
-    if (!guideBase64) {
-      guideBase64 = require('fs').readFileSync(require('path').join(process.cwd(), 'downloads', GUIDE_FILE)).toString('base64');
+    if (!guideBase64[file]) {
+      guideBase64[file] = require('fs').readFileSync(require('path').join(process.cwd(), 'downloads', file)).toString('base64');
     }
-    return { filename: GUIDE_FILE, content: guideBase64 };
+    return { filename: file, content: guideBase64[file] };
   } catch (err) {
     console.error('Guide PDF not readable from disk, attaching by URL:', err.message);
-    return { filename: GUIDE_FILE, path: GUIDE_URL };
+    return { filename: file, path: guideUrl({ file }) };
   }
 }
 
@@ -189,7 +212,7 @@ async function createOdooLead({ name, email, phone, location, contactMethod, cal
           <member><name>email_from</name><value><string>${esc(email)}</string></value></member>
           <member><name>phone</name><value><string>${esc(phone)}</string></value></member>
           <member><name>street</name><value><string>${esc(location)}</string></value></member>
-          <member><name>description</name><value><string>Source: Resiguard landing page&#10;${guide ? 'Requested the firefighting water guide (website download)&#10;' : ''}${pkg ? `Package selected: ${esc(pkg)}&#10;` : ''}Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Preferred contact: ${esc(contactMethod) || 'Not given'}&#10;Best time of day: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
+          <member><name>description</name><value><string>Source: Resiguard landing page&#10;${guide ? `Requested: ${guide.title} (website download)&#10;` : ''}${pkg ? `Package selected: ${esc(pkg)}&#10;` : ''}Location: ${esc(location) || 'Not provided'}&#10;Phone: ${esc(phone) || 'Not provided'}&#10;Preferred contact: ${esc(contactMethod) || 'Not given'}&#10;Best time of day: ${esc(callTime) || 'Not given'}${message ? `&#10;&#10;Message:&#10;${esc(message).replace(/\r?\n/g, '&#10;')}&#10;` : ''}${attributionLines(attribution).map(([label, value]) => `&#10;${label}: ${esc(value)}`).join('')}</string></value></member>
         </struct></value>
       </data></array></value></param>
       <param><value><struct></struct></value></param>`);
@@ -220,7 +243,7 @@ async function sendNotificationEmail({ name, email, phone, location, contactMeth
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#111;max-width:560px">
-      <h2 style="margin:0 0 12px">${guide ? 'Firefighting water guide downloaded' : pkg ? `New package enquiry: ${esc(pkg)}` : 'New Resiguard enquiry'}</h2>
+      <h2 style="margin:0 0 12px">${guide ? `${guide.title} downloaded` : pkg ? `New package enquiry: ${esc(pkg)}` : 'New Resiguard enquiry'}</h2>
       <table style="border-collapse:collapse">
         ${pkg ? row('Package selected', pkg) : ''}
         ${row('Name', name)}
@@ -318,7 +341,7 @@ async function sendCustomerConfirmation({ name, email, contactMethod, callTime, 
       subject: 'We got your enquiry - Resiguard',
       html,
       text,
-      attachments: [guideAttachment()],
+      attachments: [guideAttachment(GUIDES.water)],
     }),
   });
   if (!res.ok) {
@@ -330,7 +353,7 @@ async function sendCustomerConfirmation({ name, email, contactMethod, callTime, 
 
 // --------------------------------------------------------- Guide email ----
 
-async function sendGuideEmail({ name, email }) {
+async function sendGuideEmail({ name, email, guide }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error('RESEND_API_KEY env variable not set');
 
@@ -338,25 +361,21 @@ async function sendGuideEmail({ name, email }) {
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">
       <p>Hi ${esc(firstName)},</p>
-      <p>Thanks for downloading our guide. It's attached to this email, or you can <a href="${GUIDE_URL}" style="color:#2b8db3">open it here</a>.</p>
+      <p>Thanks for downloading our guide. It's attached to this email, or you can <a href="${guideUrl(guide)}" style="color:#2b8db3">open it here</a>.</p>
       <p><strong>The short version</strong></p>
       <ul style="padding-left:20px;margin:0 0 12px">
-        <li>Rural homes without town water usually need 45,000 litres stored for the fire brigade.</li>
-        <li>Under the Fire Service code (SNZ PAS 4509), a home with a sprinkler system to NZS 4517 needs 7,000 litres.</li>
-        <li>How your council applies that varies. The back page shows where each council stands.</li>
+        ${guide.points.map((p) => `<li>${esc(p)}</li>`).join('')}
       </ul>
-      <p>Always confirm the final requirement with your council before you buy a tank. If you'd like us to check your council's rule or price a sprinkler design, just reply to this email or see our packages at <a href="https://www.resiguard.co.nz/#pricing" style="color:#2b8db3">resiguard.co.nz</a>.</p>
+      <p>${esc(guide.next)} <a href="https://www.resiguard.co.nz/#pricing" style="color:#2b8db3">resiguard.co.nz</a>.</p>
       <p>Mitch Buckley<br>Resiguard<br><a href="https://www.resiguard.co.nz" style="color:#2b8db3">resiguard.co.nz</a></p>
     </div>`;
 
   const text = [
     `Hi ${firstName},`, '',
-    "Thanks for downloading our guide. It's attached to this email, or open it here:", GUIDE_URL, '',
+    "Thanks for downloading our guide. It's attached to this email, or open it here:", guideUrl(guide), '',
     'The short version:',
-    '- Rural homes without town water usually need 45,000 litres stored for the fire brigade.',
-    '- Under the Fire Service code (SNZ PAS 4509), a home with a sprinkler system to NZS 4517 needs 7,000 litres.',
-    '- How your council applies that varies. The back page shows where each council stands.', '',
-    "Always confirm the final requirement with your council before you buy a tank. If you'd like us to check your council's rule or price a sprinkler design, just reply to this email or see our packages at https://www.resiguard.co.nz/#pricing", '',
+    ...guide.points.map((p) => `- ${p}`), '',
+    `${guide.next} https://www.resiguard.co.nz/#pricing`, '',
     'Mitch Buckley', 'Resiguard', 'https://www.resiguard.co.nz',
   ].join('\n');
 
@@ -367,10 +386,10 @@ async function sendGuideEmail({ name, email }) {
       from: CONFIRM_FROM,
       to: [email],
       reply_to: CONFIRM_REPLY_TO,
-      subject: 'Your guide: reducing your firefighting water tank - Resiguard',
+      subject: guide.subject,
       html,
       text,
-      attachments: [guideAttachment()],
+      attachments: [guideAttachment(guide)],
     }),
   });
   if (!res.ok) {
@@ -423,7 +442,7 @@ module.exports = async function handler(req, res) {
     callTime: CALL_TIMES.includes(callTime) ? callTime : '',
     message: typeof message === 'string' ? message.trim().slice(0, 2000) : '',
     pkg: !isGuide && Object.prototype.hasOwnProperty.call(PACKAGES, body.package) ? PACKAGES[body.package] : '',
-    guide: isGuide,
+    guide: isGuide ? (body.guide === 'sprinklers' ? GUIDES.sprinklers : GUIDES.water) : null,
     attribution: cleanAttribution(attribution),
   };
 
@@ -432,7 +451,7 @@ module.exports = async function handler(req, res) {
   try {
     const leadId = await createOdooLead(lead);
     odoo = { ok: true, leadId };
-    console.log(`Odoo lead created. id=${leadId} name=${name} email=${email}${lead.pkg ? ` package=${lead.pkg}` : ''}${lead.guide ? ' (guide download)' : ''}`);
+    console.log(`Odoo lead created. id=${leadId} name=${name} email=${email}${lead.pkg ? ` package=${lead.pkg}` : ''}${lead.guide ? ` (${lead.guide.title})` : ''}`);
   } catch (err) {
     odoo.error = err.message;
     console.error('Odoo lead failed:', err.message);
