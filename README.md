@@ -47,7 +47,7 @@ npx tailwindcss -c tailwind.config.js -i css/tailwind.css -o css/site.css --mini
 
 New Material Symbols icons must also be added, in alphabetical order, to `icon_names` in the Google Fonts link of that page.
 
-New pages need a line in `sitemap.xml`. When page facts change, update the visible text, the JSON-LD block and the "Last checked" date together.
+New pages need a line in `sitemap.xml`. When a page changes, update its `lastmod` there too. `a8ba47b41986e8ad8e4d1c1dde477135.txt` is the public IndexNow key that lets Bing accept page updates from this site; keep it. When page facts change, update the visible text, the JSON-LD block and the "Last checked" date together.
 
 ## 🚀 Deployment
 
