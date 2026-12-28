@@ -42,6 +42,12 @@
         details>summary::-webkit-details-marker {
             display: none;
         }
+
+        /* The full menu needs about 940px, so tablets get the phone menu. */
+        @media (min-width: 768px) and (max-width: 959px) {
+            #desktop-menu { display: none; }
+            #mobile-menu-btn, #mobile-menu:not(.hidden) { display: block; }
+        }
     </style>
     <!-- Compiled Tailwind. If you add classes, rebuild it: see "Styles" in README.md -->
     <link rel="stylesheet" href="/css/site.css" />
@@ -171,12 +177,22 @@
                         <img src="/images/resiguard-logo-463.webp" width="463" height="128" alt="Resiguard home fire sprinklers" class="h-10 w-auto">
                     </a>
                 </div>
-                <nav class="hidden md:flex items-center gap-6">
+                <nav id="desktop-menu" class="hidden md:flex items-center gap-6">
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#water-tanks">Water
                         Tanks</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#how-it-works">How It
                         Works</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#pricing">Packages</a>
+                    <details id="guides-menu" class="relative">
+                        <summary class="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors cursor-pointer">
+                            Guides <span aria-hidden="true" class="material-symbols-outlined text-lg">expand_more</span>
+                        </summary>
+                        <div class="absolute left-0 mt-2 py-2 bg-background-light dark:bg-background-dark border border-primary/10 rounded-lg shadow-lg" style="width: 16rem">
+                            <a class="block px-4 py-2 text-sm font-medium hover:text-primary transition-colors" href="/home-fire-sprinklers">How home fire sprinklers work</a>
+                            <a class="block px-4 py-2 text-sm font-medium hover:text-primary transition-colors" href="/home-fire-sprinkler-cost">Home fire sprinkler cost</a>
+                            <a class="block px-4 py-2 text-sm font-medium hover:text-primary transition-colors" href="/firefighting-water-tank">Firefighting water tanks</a>
+                        </div>
+                    </details>
                     <a class="text-sm font-medium hover:text-primary transition-colors"
                         href="/#installer-training">Installers</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#faq">FAQ</a>
@@ -197,6 +213,14 @@
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#water-tanks">Water Tanks</a>
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#how-it-works">How It Works</a>
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#pricing">Packages</a>
+                <details class="border-b border-primary/10">
+                    <summary class="flex items-center justify-between py-3 hover:text-primary cursor-pointer">
+                        Guides <span aria-hidden="true" class="material-symbols-outlined">expand_more</span>
+                    </summary>
+                    <a class="block px-4 py-3 hover:text-primary" href="/home-fire-sprinklers">How home fire sprinklers work</a>
+                    <a class="block px-4 py-3 hover:text-primary" href="/home-fire-sprinkler-cost">Home fire sprinkler cost</a>
+                    <a class="block px-4 py-3 hover:text-primary" href="/firefighting-water-tank">Firefighting water tanks</a>
+                </details>
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#installer-training">Installers</a>
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#faq">FAQ</a>
                 <a class="py-3 border-b border-primary/10 hover:text-primary" href="/#about">About</a>
@@ -219,7 +243,9 @@
                 }
                 btn.addEventListener('click', function () { setOpen(menu.classList.contains('hidden')); });
                 menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+                var guides = document.getElementById('guides-menu');
+                document.addEventListener('click', function (e) { if (!guides.contains(e.target) || e.target.closest('a')) guides.open = false; });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); guides.open = false; } });
             })();
         </script>
     </header>
