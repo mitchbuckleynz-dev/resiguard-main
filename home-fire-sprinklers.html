@@ -42,6 +42,12 @@
         details>summary::-webkit-details-marker {
             display: none;
         }
+
+        /* The full menu needs about 940px, so tablets get the phone menu. */
+        @media (min-width: 768px) and (max-width: 959px) {
+            #desktop-menu { display: none; }
+            #mobile-menu-btn, #mobile-menu:not(.hidden) { display: block; }
+        }
     </style>
     <!-- Compiled Tailwind. If you add classes, rebuild it: see "Styles" in README.md -->
     <link rel="stylesheet" href="/css/site.css" />
@@ -171,7 +177,7 @@
                         <img src="/images/resiguard-logo-463.webp" width="463" height="128" alt="Resiguard home fire sprinklers" class="h-10 w-auto">
                     </a>
                 </div>
-                <nav class="hidden md:flex items-center gap-6">
+                <nav id="desktop-menu" class="hidden md:flex items-center gap-6">
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#water-tanks">Water
                         Tanks</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors" href="/#how-it-works">How It
